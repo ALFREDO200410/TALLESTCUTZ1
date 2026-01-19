@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tallest Cutz | Professional Barber</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#111;color:#fff;overflow-x:hidden}
+.container{width:90%;max-width:1200px;margin:auto}
+a{text-decoration:none}
+
+/* ===== HERO ===== */
+.hero{
+    height:70vh;
+    min-height:500px;
+    background:url('https://images.unsplash.com/photo-1605462863863-2b4467e7b5d0?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.6)
+}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:3.2em;color:#FFD700;margin-bottom:15px}
+.hero p{font-size:1.1em;margin-bottom:25px}
+.btn{
+    padding:15px 30px;
+    background:#FFD700;
+    color:#111;
+    font-weight:bold;
+    border-radius:5px;
+}
+
+/* ===== ABOUT ===== */
+.about{padding:70px 0;text-align:center}
+.about h2{color:#FFD700;font-size:2.5em;margin-bottom:20px}
+.about p{max-width:700px;margin:auto;color:#ccc;line-height:1.6}
+
+/* ===== BOOKING ===== */
+.booking-section{padding:80px 0;background:#1a1a1a}
+.booking-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px
+}
+.price-list h3{color:#FFD700;margin-bottom:15px}
+.price-list ul{list-style:none;margin-bottom:30px}
+.price-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #222
+}
+
+.booking-card{
+    background:#222;
+    padding:30px;
+    border-radius:15px;
+}
+.booking-card h2{text-align:center;color:#FFD700;margin-bottom:25px}
+
+label{color:#FFD700;font-size:.9em;font-weight:bold;margin-bottom:6px;display:block}
+input,select{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    background:#333;
+    border:1px solid #444;
+    color:#fff;
+    border-radius:5px
+}
+.booking-card button{
+    width:100%;
+    padding:15px;
+    background:#FFD700;
+    color:#111;
+    font-size:1.1em;
+    font-weight:bold;
+    border:none;
+    border-radius:5px;
+    cursor:pointer
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{padding:80px 0;text-align:center}
+.testimonials h2{color:#FFD700;margin-bottom:40px}
+.testimonial{
+    max-width:600px;
+    margin:0 auto 25px;
+    background:#222;
+    padding:20px;
+    border-radius:10px;
+    font-style:italic
+}
+
+/* ===== POLICIES ===== */
+.policies{padding:80px 0}
+.policies h2{text-align:center;color:#FFD700;margin-bottom:30px}
+.policy-item{
+    max-width:800px;
+    margin:15px auto;
+    padding-left:20px;
+    border-left:3px solid #FFD700;
+    line-height:1.8
+}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:60px 0;border-top:1px solid #333;color:#888}
+
+/* ===== WHATSAPP ===== */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:#fff;
+    padding:15px 25px;
+    border-radius:50px;
+    font-weight:bold;
+    z-index:100
+}
+
+@media(max-width:768px){
+    .booking-container{grid-template-columns:1fr}
+    .hero h1{font-size:2.4em}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Tallest Cutz</h1>
+        <p>Clean cuts. Sharp confidence.</p>
+        <a href="#booking" class="btn">Book Appointment</a>
+    </div>
+</section>
+
+<section class="about">
+    <div class="container">
+        <h2>About Tallest Cutz</h2>
+        <p>
+            Professional barber service offering clean modern cuts,
+            home service and shop service with strict hygiene and punctuality.
+        </p>
+    </div>
+</section>
+
+<section class="booking-section" id="booking">
+<div class="container">
+<div class="booking-container">
+
+<div class="price-list">
+<h3>🏠 House Shop Prices</h3>
+<ul>
+<li><span>Full Barbing</span><span>₦2,000</span></li>
+<li><span>Barbing + Dye</span><span>₦3,500</span></li>
+<li><span>Line-up & Shaving</span><span>₦1,000</span></li>
+<li><span>Line-up & Dye</span><span>₦1,500</span></li>
+</ul>
+
+<h3>🚗 Home Service Prices</h3>
+<ul>
+<li><span>Full Barbing</span><span>₦3,000</span></li>
+<li><span>Barbing + Dye</span><span>₦4,500</span></li>
+<li><span>Line-up & Shaving</span><span>₦1,500</span></li>
+<li><span>Line-up & Dye</span><span>₦2,000</span></li>
+</ul>
+</div>
+
+<div class="booking-card">
+<h2>Book Your Slot</h2>
+
+<label>Your Name</label>
+<input type="text" id="name" placeholder="Full name">
+
+<label>Service Type</label>
+<select id="location" onchange="updateServiceOptions()">
+<option value="House Shop">House Shop</option>
+<option value="Home Service">Home Service</option>
+</select>
+
+<label>Select Service</label>
+<select id="service"></select>
+
+<label>Address (Home Service only)</label>
+<input type="text" id="address" placeholder="Enter your address">
+
+<label>Number of People</label>
+<input type="number" id="people" min="1" value="1">
+
+<div style="display:flex;gap:15px">
+<div style="flex:1">
+<label>Date</label>
+<input type="date" id="date">
+</div>
+<div style="flex:1">
+<label>Time</label>
+<input type="time" id="time">
+</div>
+</div>
+
+<button onclick="sendBooking()">Confirm via WhatsApp</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="testimonials">
+<div class="container">
+<h2>What Clients Say</h2>
+<div class="testimonial">⭐⭐⭐⭐⭐<br>Clean cuts, very professional.</div>
+<div class="testimonial">⭐⭐⭐⭐⭐<br>Always neat and on time.</div>
+</div>
+</section>
+
+<section class="policies">
+<h2>Booking Policies</h2>
+<div class="policy-item">Appointments confirmed via WhatsApp</div>
+<div class="policy-item">Please be ready at scheduled time</div>
+<div class="policy-item">Cancel at least 2 hours earlier</div>
+<div class="policy-item">Strictly sterilized tools</div>
+</section>
+
+<footer>
+<p><strong>Tallest Cutz</strong> — Clean cuts. Sharp confidence.</p>
+<p>🕗 Open daily: 8am – 6:30pm</p>
+<p>📞 +234 901 452 3320</p>
+</footer>
+
+<a href="https://wa.me/2349014523320" class="whatsapp-float">Chat on WhatsApp</a>
+
+<script>
+const servicesData={
+"House Shop":[
+{name:"Full Barbing",price:"₦2,000"},
+{name:"Barbing + Dye",price:"₦3,500"},
+{name:"Line-up & Shaving",price:"₦1,000"},
+{name:"Line-up & Dye",price:"₦1,500"}
+],
+"Home Service":[
+{name:"Full Barbing",price:"₦3,000"},
+{name:"Barbing + Dye",price:"₦4,500"},
+{name:"Line-up & Shaving",price:"₦1,500"},
+{name:"Line-up & Dye",price:"₦2,000"}
+]
+};
+
+function updateServiceOptions(){
+const loc=document.getElementById("location").value;
+const service=document.getElementById("service");
+service.innerHTML="";
+servicesData[loc].forEach(s=>{
+let o=document.createElement("option");
+o.value=`${s.name} (${s.price})`;
+o.textContent=`${s.name} - ${s.price}`;
+service.appendChild(o);
+});
+}
+
+function sendBooking(){
+const name=nameEl.value=nameEl=document.getElementById("name").value;
+const location=document.getElementById("location").value;
+const service=document.getElementById("service").value;
+const address=document.getElementById("address").value;
+const people=document.getElementById("people").value;
+const date=document.getElementById("date").value;
+const time=document.getElementById("time").value;
+
+if(!name||!date||!time||!people){
+alert("Please fill all fields");
+return;
+}
+if(location==="Home Service"&&!address){
+alert("Address required for home service");
+return;
+}
+
+let msg=`Hello Tallest Cutz!%0A%0A*Booking Details*%0AName: ${name}%0AService: ${service}%0AType: ${location}%0ANumber of People: ${people}%0A`;
+if(location==="Home Service")msg+=`Address: ${address}%0A`;
+msg+=`Date: ${date}%0ATime: ${time}`;
+
+window.open(`https://wa.me/2349014523320?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+window.onload=updateServiceOptions;
+</script>
+
+</body>
+</html>
